@@ -1,0 +1,5 @@
+project_id = "personal-life-universe"
+
+[functions.ai-assistant]
+# The function checks the signed-in user itself, which works with both legacy and new API keys.
+verify_jwt = false

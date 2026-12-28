@@ -1,0 +1,123 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: light;
+  --page: #f3f3f6;
+  --surface: #ffffff;
+  --raised: #ffffff;
+  --sunken: #eaeaef;
+  --ink: #23222b;
+  --muted: #625f6d;
+  --line: #dddce4;
+  --danger: #a8323a;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --shadow: 0 1px 2px rgb(35 34 43 / 0.05), 0 6px 20px -8px rgb(35 34 43 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(35 34 43 / 0.06), 0 18px 48px -12px rgb(35 34 43 / 0.28);
+  /* The colour of the universe being visited; set inline by UniverseScope. */
+  --u: #8fa8f0;
+  --u-ink: #23222b;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #18171d;
+  --surface: #222029;
+  --raised: #4a4658;
+  --sunken: #2c2a35;
+  --ink: #efedf4;
+  --muted: #aaa6b6;
+  --line: #3a3745;
+  --danger: #f29a9f;
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 20px -8px rgb(0 0 0 / 0.5);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.3), 0 18px 48px -12px rgb(0 0 0 / 0.7);
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-danger: var(--danger);
+  --color-u: var(--u);
+  --color-u-ink: var(--u-ink);
+  --color-u-tint: var(--u-tint);
+  --color-u-strong: var(--u-strong);
+  --font-display: 'Young Serif', Georgia, serif;
+  --font-sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --shadow-card: var(--shadow);
+  --shadow-lift: var(--shadow-lift);
+  --radius-card: 20px;
+}
+
+/* Recomputed wherever --u is set, so nested universes keep their own tints. */
+:root, .universe-scope {
+  --u-tint: color-mix(in oklab, var(--u) 20%, var(--surface));
+  --u-strong: color-mix(in oklab, var(--u) 72%, var(--ink));
+}
+
+@layer base {
+  html { background: var(--page); color: var(--ink); -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font-sans); font-size: 1rem; line-height: 1.5; min-height: 100dvh; }
+  h1, h2, h3 { text-wrap: balance; }
+  button, [role='button'], select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: 0.5; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  ::placeholder { color: var(--muted); opacity: 0.85; }
+  dialog { color: inherit; max-width: none; max-height: none; }
+  dialog::backdrop { background: rgb(24 23 29 / 0.42); animation: fade 0.18s ease-out; }
+}
+
+@layer components {
+  .control {
+    @apply w-full min-w-0 rounded-xl border border-line bg-surface px-3 py-2 text-ink;
+    min-height: 2.75rem;
+  }
+  .control:hover { border-color: color-mix(in oklab, var(--muted) 60%, var(--line)); }
+  /* Text that turns into a field when you use it. */
+  .quiet { @apply w-full min-w-0 rounded-lg border border-transparent bg-transparent text-ink; }
+  .quiet:hover { background: color-mix(in oklab, var(--sunken) 55%, transparent); }
+  .quiet:focus { background: var(--surface); }
+  .card { @apply rounded-card bg-surface shadow-card; }
+}
+
+/* ---------- Rich text ---------- */
+.prose-note { outline: none; min-height: 9rem; overflow-wrap: anywhere; }
+.prose-note > * + * { margin-top: 0.7em; }
+.prose-note h1, .prose-note h2, .prose-note h3 { font-family: var(--font-display); line-height: 1.2; margin-top: 1.1em; }
+.prose-note h1 { font-size: 1.6rem; }
+.prose-note h2 { font-size: 1.3rem; }
+.prose-note h3 { font-size: 1.1rem; }
+.prose-note ul:not([data-type='taskList']) { list-style: disc; padding-left: 1.4rem; }
+.prose-note ol { list-style: decimal; padding-left: 1.4rem; }
+.prose-note blockquote { font-family: var(--font-display); font-size: 1.1em; padding-left: 1.1rem; border-left: 2px solid currentColor; }
+.prose-note a { text-decoration: underline; text-underline-offset: 3px; }
+.prose-note code { background: rgb(128 128 140 / 0.18); border-radius: 5px; padding: 0.1em 0.35em; font-size: 0.9em; }
+.prose-note pre { background: rgb(128 128 140 / 0.16); border-radius: 12px; padding: 0.9rem 1rem; overflow-x: auto; }
+.prose-note pre code { background: none; padding: 0; }
+.prose-note hr { border: 0; border-top: 1px solid currentColor; opacity: 0.25; }
+.prose-note ul[data-type='taskList'] li { display: flex; gap: 0.6rem; align-items: flex-start; }
+.prose-note ul[data-type='taskList'] li > label { padding-top: 0.15rem; }
+.prose-note ul[data-type='taskList'] li > div { flex: 1; min-width: 0; }
+.prose-note ul[data-type='taskList'] input { width: 1.05rem; height: 1.05rem; accent-color: var(--ink); }
+.prose-note li[data-checked='true'] > div { opacity: 0.6; text-decoration: line-through; }
+.prose-note p.is-editor-empty:first-child::before { content: attr(data-placeholder); float: left; height: 0; pointer-events: none; opacity: 0.6; }
+
+/* ---------- Motion ---------- */
+@keyframes fade { from { opacity: 0; } }
+@keyframes sheet-in { from { transform: translateX(28px); opacity: 0; } }
+@keyframes pop-in { from { transform: translateY(12px) scale(0.985); opacity: 0; } }
+@keyframes bubble-in { from { transform: scale(0.4); opacity: 0; } }
+@keyframes settle { from { transform: translateY(14px); opacity: 0; } }
+.anim-sheet { animation: sheet-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.anim-pop { animation: pop-in 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.anim-bubble { animation: bubble-in 0.5s cubic-bezier(0.2, 1.2, 0.3, 1) backwards; }
+.anim-settle { animation: settle 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after, ::backdrop { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+@media (forced-colors: active) { .bubble { border: 2px solid; } }
